@@ -58,6 +58,23 @@
            <section>
                 <h2>Schedule Overview</h2>
                 <p>We are open every day, except Mondays, and have many class times to chose from.  Whether you prefer classes during the sunrise, the sunset, or anytime in between, Riverbend has you covered.</p>
+                <button id="toggle-btn">Our Hours</button>
+                <div id="content-panel" class="hidden">
+                    <p>Sunday: 8am-4pm <br> Monday: Closed <br> Tuesday: 6am-6pm <br> Wednesday: 6am-6pm <br> Thursday: 6am-6pm <br> Friday: 6am-6pm <br> Saturday 6am-6pm</p>
+                </div>
+           <style>
+                .hidden {
+                display: none;
+                }
+           </style>
+           <script>
+                const toggleBtn = document.getElementById('toggle-btn');
+                const contentPanel = document.getElementById('content-panel');
+
+                toggleBtn.addEventListener('click', function() {
+                contentPanel.classList.toggle('hidden');
+                });
+           </script>
            </section>
       </main>
       <footer>
@@ -70,5 +87,6 @@
            </nav>
            <p class="footer-p">&copy; 2026 Riverbend Yoga Studio</p>
       </footer>
+      <script src="js/script.js"></script>
 </body>
 </html>
