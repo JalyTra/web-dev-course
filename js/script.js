@@ -88,3 +88,14 @@ document.querySelector('#email').addEventListener('input', function() {
 clearError('email');
 });
 
+  /class types/
+const classes = [
+{ id: 1, class: "Gentle", description: slow paced, low-impact },
+{ id: 2, class: "Vinyasa", description: breath-synchronized flow },
+{ id: 3, class: "Restorative", description: prop supported, deep relaxation }
+];
+
+console.log(classes[0].class); // Gentle
+console.log(classes[2].description); // prop supported, deep relaxation
+
+classes[1].class
