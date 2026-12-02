@@ -45,17 +45,58 @@
                          <legend>Your Name</legend>
                          <label for="firstName">First Name:</label>
                          <input type="text" id="firstName" name="firstName" placeholder="ex: Jane">
+                         <span class="error-message" id="email-error"></span>
                          <br>
                          <label for="lastName">Last Name:</label>
                          <input type="text" id="lastName" name="lastName" placeholder="ex: Doe">
+                         <span class="error-message" id="email-error"></span>
                      </fieldset>
                      <fieldset>
                          <legend>Contact Preferences</legend>
-                         <label for="contactEmail">Email Address:</label>
-                         <input type="email" id="contactEmail" name="contactEmail" placeholder="name@example.com">
+                         <label for="email">Email Address:</label>
+                         <input type="email" id="email" name="email" placeholder="name@example.com">
+                         <span class="error-message" id="email-error"></span>
                          <br>
-                         <label for="contactPhone">Phone Number:</label>
-                         <input type="tel" id="contactPhone" name="contactPhone" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" placeholder="(123) 456-7890">
+                         <label for="phone">Phone Number:</label>
+                         <input type="tel" id="phone" name="phone" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" placeholder="(123) 456-7890">
+                         <span class="error-message" id="email-error"></span>
+                        
+                        <script>
+const phoneInput = document.getElementById('phone');
+const emailInput = document.getElementById('email');
+const firstNameInput = document.getElementById('firstName');
+const lastNameInput = document.getElementById('lastName');
+
+phoneInput.addEventListener('input', function() {
+localStorage.setItem('formPhone', phoneInput.value);
+});
+
+emailInput.addEventListener('input', function() {
+localStorage.setItem('formEmail', emailInput.value);
+});
+
+firstNameInput.addEventListener('input', function() {
+localStorage.setItem('formFirstName', firstNameInput.value);
+});
+
+lastNameInput.addEventListener('input', function() {
+localStorage.setItem('formLastName', lastNameInput.value);
+});
+
+function loadFormData() {
+const savedPhone = localStorage.getItem('formPhone');
+const savedEmail = localStorage.getItem('formEmail');
+const savedFirstName = localStorage.getItem('formFirstName');
+const savedLastName = localStorage.getItem('formLastName');
+
+if (savedPhone) phoneInput.value = savedPhone;
+if (savedEmail) emailInput.value = savedEmail;
+if (savedFirstName) firstNameInput.value = savedFirstName;
+if (savedLastName) lastNameInput.value = savedLastName;
+}
+
+loadFormData();
+</script>
                          <br>
                          <label for="preferredTime">Best Time to Call:</label>
                          <select id="preferredTime" name="preferredTime">
@@ -71,7 +112,7 @@
                          <option value="text">Text</option>
                          </select>
                      </fieldset>
-                 <fieldset>
+                     <fieldset>
                      <legend>What are you interested in? (select all that apply)</legend>
                      <input type="checkbox" id="notifyclasses" name="notifications" value="classes">
                      <label for="notifyclasses">Classes</label>
@@ -106,5 +147,6 @@
      <footer>
          <p class="footer-p">&copy; 2026 Riverbend Yoga Studio</p>
      </footer>
+     <script src="js/script.js"></script>
 </body>
 </html>
